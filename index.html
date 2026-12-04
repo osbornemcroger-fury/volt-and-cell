@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volt &amp; Cell — Reliable Lead-Acid Batteries &amp; Backup Power</title>
+  <meta name="description" content="Durable lead-acid batteries for automotive, solar backup, inverters, and marine applications.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Rogers Volt <span>&amp;</span> Cell</a>
+      <button type="button" class="nav-toggle" aria-label="Toggle menu">≡</button>
+      <nav class="nav-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="#about">About</a>
+      </nav>
+      <button type="button" class="cart-btn" data-cart-open aria-label="Open cart">
+        Cart <span class="badge" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">High-Cycle Power Series</p>
+          <h1>Steady lead-acid power you can count on.</h1>
+          <p class="lead">Flooded, AGM, and gel lead-acid batteries engineered for backup power, vehicles, solar banks, and heavy-duty equipment.</p>
+          <div class="hero-actions">
+            <a href="shop.html" class="btn">Browse batteries</a>
+            <a href="#featured" class="btn btn-ghost">See bestsellers</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob b1"></div>
+          <div class="blob b2"></div>
+          <div class="blob b3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks">
+      <div class="container perks-grid">
+        <div><strong>Free delivery</strong><span>On orders over GH₵ 890</span></div>
+        <div><strong>24-month warranty</strong><span>Tested cell reliability</span></div>
+        <div><strong>Core trade-in ready</strong><span>Responsible lead recycling</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <h2>Bestsellers</h2>
+          <a href="shop.html" class="link">View all &rarr;</a>
+        </div>
+        <div class="grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Shop by plate count and Accessories</h2>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </div>
+      </section>
+
+    <section class="section" id="about">
+      <div class="container about">
+        <h2>About Rogers Volt &amp; Cell</h2>
+        <p>Volt &amp; Cell supplies dependable lead-acid battery solutions for homes, workshops, vehicles, and off-grid setups. Every unit is load-tested for consistent cranking amps, deep-cycle endurance, and long service life.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span>Rogers Volt &amp; Cell. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" data-cart-close></div>
+  <aside class="cart" id="cart" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button type="button" class="icon-btn" data-cart-close aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">GH₵ 0.00</strong></div>
+      <button type="button" class="btn btn-block" data-checkout-start>Proceed to buyer details</button>
+
+      <form class="checkout-form" id="checkout-form" hidden>
+        <div class="field">
+          <label for="buyer-name">Full name</label>
+          <input type="text" id="buyer-name" name="name" required placeholder="Kwame Mensah">
+        </div>
+        <div class="field">
+          <label for="buyer-phone">Phone number</label>
+          <input type="tel" id="buyer-phone" name="phone" required placeholder="+233 24 000 0000">
+        </div>
+        <div class="field">
+          <label for="buyer-email">Email address</label>
+          <input type="email" id="buyer-email" name="email" required placeholder="kwame@example.com">
+        </div>
+        <div class="field">
+          <label for="buyer-location">Delivery location / address</label>
+          <input type="text" id="buyer-location" name="location" required placeholder="East Legon, Accra">
+        </div>
+        <div class="field">
+          <label for="buyer-system">Battery use / voltage setup</label>
+          <select id="buyer-system" name="system">
+            <option value="12V Inverter / Solar">12V Inverter / Solar</option>
+            <option value="24V Backup / Industrial">24V Backup / Industrial</option>
+            <option value="Automotive Starter">Automotive Starter</option>
+            <option value="Marine / RV">Marine / RV</option>
+            <option value="Accessories Only">Accessories Only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="buyer-core">Old battery core trade-in</label>
+          <select id="buyer-core" name="coreTradeIn">
+            <option value="No trade-in">No trade-in</option>
+            <option value="Returning old lead-acid core">Returning old lead-acid core</option>
+          </select>
+        </div>
+        <div class="checkout-actions">
+          <button type="button" class="btn btn-ghost btn-small" data-checkout-cancel>Back</button>
+          <button type="submit" class="btn btn-small">Confirm order</button>
+        </div>
+      </form>
+
+      <div class="order-summary" id="order-summary" hidden></div>
+    </div>
+  </aside>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
