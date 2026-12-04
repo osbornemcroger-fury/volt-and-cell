@@ -1,6 +1,39 @@
 // Shared cart logic: stored in localStorage so it persists across pages.
 const CART_KEY = "volt-cell-cart-ghs";
 const ORDER_KEY = "volt-cell-last-order-ghs";
+const WHATSAPP_NUMBER = "233545906575"; // Replace with your WhatsApp number (233 + 9 digits, no + or spaces)
+
+function buildWhatsAppOrderMessage(order) {
+  const itemLines = order.items.map(
+    (item) => `- ${item.name} x${item.qty} (${formatPrice(item.price * item.qty)})`
+  );
+
+  const setupLabel = order.buyer.system || "Not specified";
+  const coreLabel = order.buyer.coreTradeIn || "Not specified";
+
+  const lines = [
+    "*New Volt & Cell Order*",
+    `*Buyer:* ${order.buyer.name || "Not provided"}`,
+    `*Phone:* ${order.buyer.phone || "Not provided"}`,
+    `*Email:* ${order.buyer.email || "Not provided"}`,
+    `*Location:* ${order.buyer.location || "Not provided"}`,
+    `*Setup:* ${order.buyer.system || "Not specified"}`,
+    `*Core Trade-In:* ${order.buyer.coreTradeIn || "Not specified"}`,
+    "",
+    "*Items:*",
+    ...itemLines,
+    "",
+    `*Total:* ${formatPrice(order.total)}`
+  ];
+
+  return lines.join("\n");
+}
+
+function sendOrderToWhatsApp(order) {
+  const text = encodeURIComponent(buildWhatsAppOrderMessage(order));
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
 
 const Cart = {
   items() {
@@ -189,6 +222,9 @@ document.addEventListener("submit", e => {
   form.reset();
   renderCart();
 
+  const setupLabel = order.buyer.system || "Not specified";
+  const coreLabel = order.buyer.coreTradeIn || "Not specified";
+
   const summary = document.getElementById("order-summary");
   if (summary) {
     summary.innerHTML = `
@@ -197,12 +233,13 @@ document.addEventListener("submit", e => {
       <p><strong>Phone:</strong> ${order.buyer.phone}</p>
       <p><strong>Email:</strong> ${order.buyer.email}</p>
       <p><strong>Location:</strong> ${order.buyer.location}</p>
-      <p><strong>Setup:</strong> ${order.buyer.system} (${order.buyer.coreTradeIn})</p>
+      <p><strong>Setup:</strong> ${setupLabel} (${coreLabel})</p>
       <p><strong>Total:</strong> ${formatPrice(order.total)}</p>
     `;
   }
   setCheckoutStep("summary");
-  toast("Buyer details saved for checkout");
+  toast("Order recorded — opening WhatsApp");
+  sendOrderToWhatsApp(order);
 });
 
 document.addEventListener("keydown", e => {
